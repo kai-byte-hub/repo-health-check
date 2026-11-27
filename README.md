@@ -26,7 +26,7 @@ mvnw spring-boot:run        # Windows: mvnw.cmd spring-boot:run
 | 变量 | 作用 |
 |---|---|
 | `GITHUB_TOKEN` | 提升 GitHub API 限流额度（未认证 60 次/小时） |
-| `DASHSCOPE_API_KEY` | AI 建议密钥；也可写在 `application-local.properties`（已 gitignore，不入库） |
+| `DASHSCOPE_API_KEY` | AI 建议密钥（唯一读取途径，不落盘、不入库） |
 
 未配置 AI Key 时工具完全可用，AI 建议栏显示规则化兜底建议。
 
@@ -77,7 +77,7 @@ GET  /api/tasks/{id} -> {status: PENDING|RUNNING|DONE|FAILED, stage, report, err
 
 - 报告中所有密钥片段打码（前 4 后 4 位）输出；
 - AI 建议只接收**已打码**的体检摘要，原始文件内容不出本机；
-- AI Key 仅存于环境变量或 gitignore 的 `application-local.properties`，**不入库**（本工具自己的敏感信息规则同样适用于本仓库）。
+- AI Key 仅存于环境变量 `DASHSCOPE_API_KEY`，代码不读取任何本地密钥文件，**不落盘、不入库**（本工具自己的敏感信息规则同样适用于本仓库）。
 
 ## 测试
 
